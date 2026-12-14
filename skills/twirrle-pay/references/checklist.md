@@ -1,0 +1,11 @@
+# Done-checklist (verify before reporting success)
+- [ ] Stack detected; recipe from `references/stacks/` followed in the project's own conventions.
+- [ ] API key and webhook secret read from server env only; nothing in client/mobile bundles (grep build output for `tp_`).
+- [ ] `.env.example` updated; `.env` git-ignored.
+- [ ] Invoice created server-side with `order_id`, decimal-string `amount`, `redirect_url`, `cancel_url`, `Idempotency-Key`; invoice id stored on the order.
+- [ ] Customer sent to `checkout_url` (303) or popup via `Twirrle.open` (onPaid = UI only).
+- [ ] Webhook route: raw body, signature verified (all `v1`, constant-time, 300 s), exempt from CSRF/auth/body parsers.
+- [ ] `livemode` checked; event id deduped; "mark paid" idempotent; paid never downgraded by expired/canceled.
+- [ ] All event types handled per the table in `references/webhooks.md`; unknown types → 200.
+- [ ] `scripts/sign-webhook.mjs`: signed 200, replay no double fulfilment, tampered 400. App builds/tests pass.
+- [ ] User told the manual steps: payout wallet + API key in app.twirrle.com, webhook URL + secret, `tp_live_` swap when ready.
